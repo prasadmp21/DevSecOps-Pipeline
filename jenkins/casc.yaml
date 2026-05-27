@@ -1,0 +1,73 @@
+# Jenkins Configuration as Code
+# Auto-configures Jenkins on first boot
+
+jenkins:
+  systemMessage: |
+    🔒 DevSecOps Pipeline — Jenkins CI/CD
+    GitHub: https://github.com/prasadmp21/devsecops-pipeline
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "admin123"   # ⚠️  Change in production!
+
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+  numExecutors: 2
+
+unclassified:
+  sonarGlobalConfiguration:
+    buildWrapperEnabled: true
+    installations:
+      - name: "SonarQube"
+        serverUrl: "http://sonarqube:9000"
+        credentialsId: "sonarqube-token"
+        triggers:
+          skipScmCause: false
+          skipUpstreamCause: false
+
+  location:
+    url: "http://localhost:8080/"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - usernamePassword:
+              id: "dockerhub-credentials"
+              description: "Docker Hub credentials"
+              username: "prasadmp21"
+              password: "${DOCKERHUB_PASSWORD}"
+              scope: GLOBAL
+          - string:
+              id: "sonarqube-token"
+              description: "SonarQube authentication token"
+              secret: "${SONAR_TOKEN}"
+              scope: GLOBAL
+
+jobs:
+  - script: >
+      pipelineJob('devsecops-pipeline') {
+        description('DevSecOps Pipeline — Code scan, image scan, and secure deploy')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/prasadmp21/devsecops-pipeline.git')
+                  credentials('github-credentials')
+                }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+        triggers {
+          scm('H/5 * * * *')
+        }
+      }

@@ -1,0 +1,30 @@
+# Trivy Configuration
+# https://aquasecurity.github.io/trivy/latest/docs/references/configuration/config-file/
+
+# ── Severity settings ────────────────────────────────────────────────────
+# Block pipeline on CRITICAL and HIGH vulnerabilities
+severity:
+  - CRITICAL
+  - HIGH
+
+# ── Output settings ──────────────────────────────────────────────────────
+format: table   # default; overridden to json in Jenkinsfile for reports
+
+# ── Scan options ─────────────────────────────────────────────────────────
+# Only report vulnerabilities that have fixes available
+ignore-unfixed: true
+
+# ── Cache ────────────────────────────────────────────────────────────────
+cache-dir: /tmp/trivy-cache
+
+# ── Vulnerability DB ─────────────────────────────────────────────────────
+db:
+  skip-update: false
+  download-java-db-only: false
+
+# ── Secret scanning ──────────────────────────────────────────────────────
+secret:
+  config: trivy/secret.yaml
+
+# ── Timeout ──────────────────────────────────────────────────────────────
+timeout: 10m

@@ -1,0 +1,14 @@
+git
+workflow-aggregator
+pipeline-stage-view
+docker-workflow
+sonarqube
+credentials-binding
+blueocean
+junit
+jacoco
+build-timeout
+timestamper
+ws-cleanup
+antisamy-markup-formatter
+matrix-auth
