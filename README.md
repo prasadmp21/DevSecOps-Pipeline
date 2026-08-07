@@ -1,88 +1,99 @@
-# 🔒 DevSecOps Pipeline
+ DevSecOps Pipeline
 
-> Automated **DevSecOps CI/CD Pipeline** using Jenkins, SonarQube, Trivy, Docker, Bandit, and Safety for secure software delivery.
+Automated **DevSecOps CI/CD Pipeline** using Jenkins, SonarQube, Trivy, Docker, Bandit, and Safety to enable secure software delivery through continuous integration, automated security testing, and deployment.
 
----
+# Overview
 
-## 📌 Overview
+This project demonstrates a complete **DevSecOps CI/CD pipeline** that integrates security at every stage of the software development lifecycle. It automates code analysis, vulnerability detection, container security scanning, quality validation, and deployment while preventing insecure builds from reaching production.
 
-This project demonstrates a complete **DevSecOps pipeline** that integrates:
+The pipeline includes:
 
-- Continuous Integration & Deployment (CI/CD)
-- Static Application Security Testing (SAST)
-- Dependency Vulnerability Scanning
-- Docker Image Security Scanning
-- Automated Quality Gates
-- Secure Deployment Workflow
-
-The pipeline automatically scans code, checks dependencies, performs quality analysis, builds Docker images, scans them for vulnerabilities, and blocks deployment if security issues are detected.
+* Continuous Integration & Continuous Deployment (CI/CD)
+* Static Application Security Testing (SAST)
+* Dependency Vulnerability Scanning
+* Container Image Security Scanning
+* Automated Code Quality Checks
+* Secure Deployment Workflow
 
 ---
 
-## 🚀 Features
+# Features
 
-- Jenkins-based CI/CD pipeline
-- SonarQube code quality analysis
-- Trivy container vulnerability scanning
-- Bandit Python security scanning
-- Safety dependency CVE checks
-- Dockerized application deployment
-- Automated testing & coverage reports
-- Deployment blocking on HIGH/CRITICAL vulnerabilities
-- GitHub integration
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|------------|---------|
-| Jenkins | CI/CD Automation |
-| SonarQube | Code Quality & Security |
-| Trivy | Vulnerability Scanning |
-| Docker | Containerization |
-| Bandit | Python SAST |
-| Safety | Dependency Security Check |
-| Flask | Sample Application |
-| PostgreSQL | SonarQube Database |
+* Automated Jenkins CI/CD pipeline
+* Source code quality analysis using SonarQube
+* Python security scanning with Bandit
+* Dependency vulnerability scanning using Safety
+* Docker image security scanning with Trivy
+* Automated unit testing and code coverage
+* Quality Gate validation before deployment
+* Deployment blocked on HIGH and CRITICAL vulnerabilities
+* GitHub integration for automated builds
 
 ---
 
-## 📐 Pipeline Workflow
+# Technology Stack
+
+| Technology | Purpose                            |
+| ---------- | ---------------------------------- |
+| Jenkins    | CI/CD Automation                   |
+| SonarQube  | Code Quality & Security Analysis   |
+| Trivy      | Container Vulnerability Scanning   |
+| Docker     | Application Containerization       |
+| Bandit     | Python Static Security Analysis    |
+| Safety     | Dependency Vulnerability Detection |
+| Flask      | Sample Python Application          |
+| PostgreSQL | SonarQube Database                 |
+
+---
+
+# Pipeline Workflow
 
 ```text
 Developer Pushes Code
-        ↓
+        │
+        ▼
 GitHub Repository
-        ↓
+        │
+        ▼
 Jenkins Pipeline Triggered
-        ↓
-Code Checkout
-        ↓
+        │
+        ▼
+Checkout Source Code
+        │
+        ▼
 Install Dependencies
-        ↓
+        │
+        ▼
 Run Unit Tests
-        ↓
+        │
+        ▼
 Bandit Security Scan
-        ↓
+        │
+        ▼
 Safety Dependency Scan
-        ↓
+        │
+        ▼
 SonarQube Analysis
-        ↓
+        │
+        ▼
 Quality Gate Validation
-        ↓
+        │
+        ▼
 Docker Image Build
-        ↓
+        │
+        ▼
 Trivy Image Scan
-        ↓
+        │
+        ▼
 Push Docker Image
-        ↓
-Deployment
+        │
+        ▼
+Application Deployment
 ```
 
 ---
 
-## 📂 Project Structure
+# Project Structure
 
 ```bash
 devsecops-pipeline/
@@ -113,25 +124,25 @@ devsecops-pipeline/
 │   ├── setup.sh
 │   └── trivy-scan.sh
 │
-└── .github/workflows/
-    └── devsecops.yml
+└── .github/
+    └── workflows/
+        └── devsecops.yml
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+# Installation and Setup
 
-### 1️⃣ Clone Repository
+## Clone the Repository
 
 ```bash
 git clone https://github.com/your-username/devsecops-pipeline.git
-
 cd devsecops-pipeline
 ```
 
 ---
 
-### 2️⃣ Start the Project
+## Start the Environment
 
 ```bash
 docker compose up -d
@@ -139,7 +150,7 @@ docker compose up -d
 
 ---
 
-### 3️⃣ Configure Environment Variables
+## Configure Environment Variables
 
 Create a `.env` file:
 
@@ -151,56 +162,68 @@ SONAR_TOKEN=your_sonarqube_token
 
 ---
 
-### 4️⃣ Access Services
+## Access the Services
 
-| Service | URL |
-|---------|-----|
-| Jenkins | http://localhost:8080 |
-| SonarQube | http://localhost:9000 |
-| Flask App | http://localhost:5000 |
+| Service           | URL                   |
+| ----------------- | --------------------- |
+| Jenkins           | http://localhost:8080 |
+| SonarQube         | http://localhost:9000 |
+| Flask Application | http://localhost:5000 |
 
 ---
 
-## 🔐 Security Checks Included
+# Security Checks
 
-### ✔ Bandit Scan
-Detects:
-- Hardcoded credentials
-- SQL injection risks
-- Unsafe Python functions
+## Bandit
 
-### ✔ Safety Scan
-Checks Python dependencies for:
-- Known CVEs
-- Vulnerable packages
+Performs Python static security analysis to detect:
 
-### ✔ SonarQube Analysis
+* Hardcoded credentials
+* SQL injection risks
+* Unsafe function usage
+* Common Python security issues
+
+### Safety
+
+Scans Python dependencies for:
+
+* Known CVEs
+* Vulnerable packages
+* Outdated dependencies
+
+### SonarQube
+
 Performs:
-- Code quality checks
-- Security hotspot analysis
-- Coverage validation
 
-### ✔ Trivy Scan
+* Code quality analysis
+* Security hotspot detection
+* Code smell identification
+* Coverage validation
+
+### Trivy
+
 Scans:
-- Docker images
-- File systems
-- OS package vulnerabilities
+
+* Docker images
+* File systems
+* Operating system packages
+* Known vulnerabilities
 
 ---
 
-## 📊 Reports Generated
+# Reports Generated
 
-| Report | Format |
-|--------|--------|
-| Bandit Report | JSON |
-| Safety Report | JSON |
-| Coverage Report | XML |
-| Test Results | XML |
-| Trivy Scan Report | JSON |
+| Report            | Format |
+| ----------------- | ------ |
+| Bandit Report     | JSON   |
+| Safety Report     | JSON   |
+| Unit Test Results | XML    |
+| Coverage Report   | XML    |
+| Trivy Scan Report | JSON   |
 
 ---
 
-## ▶️ Useful Commands
+# Useful Commands
 
 ### Start Containers
 
@@ -226,7 +249,7 @@ docker compose logs -f
 bandit -r app/
 ```
 
-### Run Safety Check
+### Run Safety Scan
 
 ```bash
 safety check -r app/requirements.txt
@@ -235,29 +258,31 @@ safety check -r app/requirements.txt
 ### Run Trivy Scan
 
 ```bash
-trivy image image-name
+trivy image <image-name>
 ```
 
 ---
 
-## 📷 Screenshots to Add
+# Screenshots
 
-You can add:
-- Jenkins Pipeline Output
-- SonarQube Dashboard
-- Trivy Scan Results
-- Docker Containers Running
-- Flask Application UI
+Consider adding the following screenshots to demonstrate the pipeline:
 
+* Jenkins Pipeline Execution
+* SonarQube Dashboard
+* Bandit Scan Report
+* Safety Scan Report
+* Trivy Scan Results
+* Running Docker Containers
+* Flask Application Interface
 
-## 🤝 Contributing
+---
+
+# Contributing
 
 Contributions are welcome.
 
-1. Fork the repository
-2. Create a new branch
-3. Commit changes
-4. Push changes
-5. Create Pull Request
-
-
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push the branch to your fork.
+5. Open a Pull Request.
