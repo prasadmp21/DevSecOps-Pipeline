@@ -263,19 +263,7 @@ trivy image <image-name>
 
 ---
 
-# Screenshots
 
-Consider adding the following screenshots to demonstrate the pipeline:
-
-* Jenkins Pipeline Execution
-* SonarQube Dashboard
-* Bandit Scan Report
-* Safety Scan Report
-* Trivy Scan Results
-* Running Docker Containers
-* Flask Application Interface
-
----
 
 # Contributing
 
